@@ -33,6 +33,12 @@
 .paper-pdf figure table { border-collapse: collapse; margin: 0 auto; border-top: 1px solid #000; border-bottom: 1px solid #000; }
 .paper-pdf th, .paper-pdf td { padding: 2pt 6pt; text-align: left; }
 .paper-pdf th { border-bottom: .5px solid #000; }
+/* Columns sized in the editor (style="width:N%" on every cell) keep their shares: the table fills the text width, as in the editor. */
+.paper-pdf figure table:has(> tbody > tr > :is(td, th)[style*="width"]) { table-layout: fixed; width: 100%; }
+/* A table may start at the foot of a page and run on, rows whole: moved whole, a long one leaves a near-empty page behind. */
+.paper-pdf figure:has(> table) { break-inside: auto; }
+.paper-pdf figure td, .paper-pdf figure th { break-inside: avoid; }
+.paper-pdf figure:has(> table) > figcaption { break-before: avoid; }
 .paper-pdf .p-title { string-set: title content(text); }
 .paper-pdf .p-authors { string-set: authors content(text); }
 /* Affiliation numbers and lines are generated content, so the running header (the text of .p-authors) stays names only. */
