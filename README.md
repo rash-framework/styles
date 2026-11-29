@@ -1,6 +1,6 @@
 # @writeditor/styles
 
-[![CI](https://github.com/writeditor/styles/actions/workflows/ci.yml/badge.svg)](https://github.com/writeditor/styles/actions/workflows/ci.yml) [![Compatibility](https://github.com/rash-framework/rocs/actions/workflows/compat.yml/badge.svg)](https://github.com/rash-framework/rocs/blob/master/COMPATIBILITY.md)
+[![CI](https://github.com/rash-framework/styles/actions/workflows/ci.yml/badge.svg)](https://github.com/rash-framework/styles/actions/workflows/ci.yml) [![Compatibility](https://github.com/rash-framework/rocs/actions/workflows/compat.yml/badge.svg)](https://github.com/rash-framework/rocs/blob/master/COMPATIBILITY.md)
 
 Which styles compile which sample papers: [rocs COMPATIBILITY.md](https://github.com/rash-framework/rocs/blob/master/COMPATIBILITY.md).
 
