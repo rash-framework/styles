@@ -8,6 +8,7 @@ import { arxivMarkup, groupByAffiliation, type MarkupOptions } from "../venues/a
 import { ceurMarkup } from "../venues/ceur/markup.ts";
 import { oupMarkup } from "../venues/oup/markup.ts";
 import { bylineHtml, type BylinePerson, type Group } from "./byline.ts";
+import { plainMarkup } from "./plain.ts";
 
 export type { Style, Field } from "./types.ts";
 export { front, type Front, type Person } from "./front.ts";
@@ -23,6 +24,8 @@ export const RUN_IN = ["supplementary-material", "acknowledgments", "acknowledge
 export const STYLES = { rash, arxiv, cambridge, ceur, oup } as const;
 /** The PDF markup a style needs beyond title and sections, as a pure DOM function (styles without one print from the plain paper). */
 export const MARKUP: Partial<Record<keyof typeof STYLES, (doc: Document, o?: MarkupOptions) => string>> = { arxiv: arxivMarkup, ceur: ceurMarkup, oup: oupMarkup };
+/** A style's PDF markup (what rocs prints): its own MARKUP, else the plain title-and-byline header (plain.ts). Separate from MARKUP, which also switches on the editor's printed look. */
+export const pdfMarkup = (style: keyof typeof STYLES) => MARKUP[style] ?? ((doc: Document, o?: MarkupOptions) => plainMarkup(doc, o, style === "rash"));
 /** The styles that set their own byline (RASH markup, see byline.ts) and how they merge authors; Writ's editor draws these from the style instead of its chips. */
 export const BYLINE: Partial<Record<keyof typeof STYLES, { group?: Group; numbered?: boolean }>> = { arxiv: { group: groupByAffiliation }, ceur: { numbered: true }, oup: { numbered: true } };
 /** The byline HTML of a style, for the PDF and for Writ's editor. */
