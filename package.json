@@ -2,11 +2,17 @@
   "name": "@writeditor/styles",
   "private": true,
   "type": "module",
-  "exports": { ".": "./core/index.ts" },
+  "exports": {
+    ".": "./core/index.ts"
+  },
   "scripts": {
     "build": "node scripts/build.ts",
     "test": "node --test 'test/*.test.ts'",
     "typecheck": "tsc --noEmit"
   },
-  "devDependencies": { "@types/node": "26.6.5", "typescript": "7.0.2" }
+  "devDependencies": {
+    "@types/node": "26.6.11",
+    "typescript": "7.0.2"
+  },
+  "packageManager": "pnpm@12.23.0"
 }
