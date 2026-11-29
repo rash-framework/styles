@@ -1,0 +1,527 @@
+/*
+ * arXiv preprint: the PRIMEarxiv class (the PRIME AI paper template), drawn in CSS.
+ *
+ * Class   PRIMEarxiv.sty, after George Kour's arxiv-style (MIT, Copyright (c) 2020 George Kour; adapted by Moulay Akhloufi). See latex/SOURCE.txt.
+ * CSS     Writ. Written in bare RASH selectors, like rash.css; index.ts binds them to the paper box (scope.ts), and :scope is that box.
+ *         Calibrated against the class's own PDF: `make eval ARGS=arxiv` in the compiler repo.
+ *
+ * Measures (pt unless noted)
+ *   Page         US Letter, 215.9 x 279.4 mm; text 6.5in wide
+ *   Margins      top 73.5, left and right 72, bottom 69; on page 1 the top is 72, with no head or number
+ *   Head, number head 26.5 above the text area (italic 10, right); number 18 below (10, centred)
+ *   Body         Times 10 on 10.91 (line-height 1.091), justified; 5.5 between paragraphs; extra space after a sentence's full stop
+ *   Title        17.28 (\LARGE), small caps (.8), between two 2pt rules; 7.2 above, 36.25 below
+ *   Authors      bold names, affiliations at body size, e-mails Courier 8; columns share the free width; 40.5 below
+ *   Abstract     0.5in in from each side; heading 12, small caps (.8), centred; 10.6 below
+ *   Headings     12 / 10 / 10 bold; space above 16 / 13.4 / 12.5, below 11.5 / 9.5 / 7.75; \paragraph runs into its text
+ *   Lists        35.5 in; quotes 35.5 in; \verb blocks 17 in; items 3.5 apart; display blocks 10.25 above and below
+ *   References   [n] label, 16.5 hanging indent, 4 between entries
+ *   Footnotes    9 on 9, 12.65 in; separator rule 2in x 0.5; call mark at 0.7 of the size, raised
+ *   Tables       booktabs rules .8 outer, .5 under the header, .4 under a spanning header; 6 cell padding at the sides
+ *   Figures      caption 7 away, 9.5 below (tables 22)
+ */
+
+/* The PRIMEarxiv class: a fixed right head and a centred page number. TeX puts the first baseline \topskip (10pt) below the text area and ends the area on a baseline, so after page 1 the area starts 3.5pt lower and ends 3pt lower. Head: 26.5pt above the area; number: 20pt below it. */
+@page {
+  size: letter;
+  margin: 73.5pt 72pt 69pt;
+  @top-right {
+    content: "PRIME AI paper";
+    font: italic 10pt "Times New Roman", "Nimbus Roman", Times, serif;
+    vertical-align: bottom;
+    padding-bottom: 26.5pt;
+  }
+  @bottom-center {
+    content: counter(page);
+    font: 10pt "Times New Roman", "Nimbus Roman", Times, serif;
+    vertical-align: top;
+    padding-top: 18pt;
+  }
+}
+
+@page :first {
+  margin-top: 72pt;
+  @top-left {
+    content: none;
+  }
+  @top-right {
+    content: none;
+  }
+  @bottom-center {
+    content: none;
+  }
+}
+
+:scope {
+  font: 10pt/1.091 "Times New Roman", "Nimbus Roman", Times, var(--font-serif4, serif), serif;
+}
+
+/* \LARGE (17.28pt) between two 2pt rules at the class's positions: the top rule's top edge 7.2pt below the text area, 49.3pt to the bottom rule's lower edge. The rules are background strips: a 2pt border is snapped to 1.5pt when printed. */
+.p-title {
+  font-size: 17.28pt;
+  font-weight: 400;
+  text-align: center;
+  border: 0;
+  background: linear-gradient(#000, #000) top left / 100% 2pt no-repeat, linear-gradient(#000, #000) bottom left / 100% 2pt no-repeat;
+  padding: 20.8pt 0 10.25pt;
+  margin: 7.2pt 0 36.25pt;
+  letter-spacing: .04em;
+}
+
+/* \sc: the lowercase letters are capitals at 0.8 of the size, as the class's small-caps font has them (CSS small-caps would synthesize 0.7) */
+.p-sc {
+  text-transform: uppercase;
+  font-size: .8em;
+}
+
+/* The subtitle is the line under the title ("A Preprint" in the template), and the running head on the right. */
+.p-subtitle {
+  font: 400 10pt var(--serif);
+  font-variant: small-caps;
+  letter-spacing: .05em;
+  text-align: center;
+  opacity: 1;
+  margin: 0 0 14pt;
+  string-set: subtitle content(text);
+}
+
+/* The byline is RASH's own markup (one <address class="authors"> per group of authors): \And is \hfil\hfil inside \centering, so the leftover width is shared equally before, between and after the columns. */
+.p-authors {
+  font-weight: 700;
+  text-align: center;
+  margin: 0 0 40.5pt;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-evenly;
+  column-gap: 1em;
+}
+
+.p-authors address {
+  font-style: normal;
+  font-weight: 400;
+}
+
+.p-authors .author_name {
+  font-weight: 700;
+}
+
+.p-authors .affiliation,
+.p-authors .email {
+  display: block;
+}
+
+/* arXiv sets affiliations at body size; the email line is monospace (\texttt) */
+.p-authors .email {
+  position: relative;
+  top: -3pt; /* the class sets this line closer to the affiliations than its own line height */
+  font-family: "Courier New", Courier, monospace;
+  font-size: .8em;
+}
+
+.p-date {
+  flex-basis: 100%;
+  font-weight: 400;
+  margin-top: 20pt;
+}
+
+.orcid {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2em;
+  height: 2em;
+  margin-right: .5em;
+  border-radius: 50%;
+  background: #a6ce39;
+  color: #fff;
+  font: 700 .55em/1 Helvetica, Arial, sans-serif;
+  letter-spacing: 0;
+  vertical-align: .15em;
+}
+
+.p-aff .orcid {
+  display: none;
+}
+
+.p-keywords::before {
+  content: "Keywords ";
+  font-style: italic;
+  margin-right: .4em;
+}
+
+p {
+  margin: 0 0 5.5pt;
+  text-align: justify;
+}
+
+/* Heading spacing measured against the class (its skips plus the 5.5pt \parskip TeX adds around a heading): above / below */
+section > h1 {
+  font-size: 12pt;
+  font-weight: 700;
+  margin: 16pt 0 11.5pt;
+}
+
+section section > h1 {
+  font-size: 10pt;
+  margin: 13.4pt 0 9.5pt;
+}
+
+section section section > h1 {
+  margin: 12.5pt 0 7.75pt;
+}
+
+/* \paragraph: the bold label runs on at the start of the paragraph's first line, 1em before the text */
+section section section section > h1 {
+  display: inline;
+  margin: 0 1em 0 0;
+}
+
+section section section section > h1 + p {
+  display: inline;
+}
+
+section section section section {
+  margin-top: 12.75pt;
+}
+
+section section section section::after {
+  content: "";
+  display: block;
+  margin-bottom: 4.5pt;
+}
+
+:scope > section:not([role]) > h1::before {
+  content: counter(h1) "\2003";
+}
+
+:scope > section:not([role]) > section:not([role]) > h1::before {
+  content: counter(h1) "." counter(h2) "\2003";
+}
+
+:scope > section:not([role]) > section:not([role]) > section:not([role]) > h1::before {
+  content: counter(h1) "." counter(h2) "." counter(h3) "\2003";
+}
+
+/* Appendices (RASH role doc-appendix, after \appendix): lettered, A, A.1 */
+:scope > section[role="doc-appendix"] {
+  counter-increment: appendix;
+  counter-reset: h2;
+}
+
+:scope > section[role="doc-appendix"] > section:not([role]) {
+  counter-increment: h2;
+}
+
+:scope > section[role="doc-appendix"] > h1::before {
+  content: counter(appendix, upper-alpha) "\2003";
+}
+
+:scope > section[role="doc-appendix"] > section:not([role]) > h1::before {
+  content: counter(appendix, upper-alpha) "." counter(h2) "\2003";
+}
+
+section[role="doc-abstract"] {
+  margin: 0 0.5in 9.5pt;
+}
+
+section[role="doc-abstract"] > h1 {
+  font-size: 12pt;
+  text-align: center;
+  margin: 0 0 6pt;
+}
+
+section[role="doc-bibliography"] > ul {
+  list-style: none;
+  padding: 0;
+  counter-reset: ref;
+}
+
+section[role="doc-bibliography"] li {
+  counter-increment: ref;
+  padding-left: 16.5pt;
+  text-indent: -16.5pt;
+  margin-bottom: 4pt;
+}
+
+section[role="doc-bibliography"] li::before {
+  content: "[" counter(ref) "]";
+  display: inline-block;
+  min-width: 16.5pt; /* a wider label ("[10]") pushes its first line on, as in LaTeX, instead of wrapping */
+  padding-right: 4pt; /* \labelsep; inside min-width, so "[9]" sits where it did */
+  box-sizing: border-box;
+  white-space: nowrap;
+  text-indent: 0;
+}
+
+figcaption::before {
+  font-weight: 400;
+}
+
+.p-foot {
+  float: footnote;
+  font: 400 9pt/1 var(--serif);
+  text-align: left;
+}
+
+.p-foot::footnote-call {
+  content: "*";
+  vertical-align: super;
+  font-size: .7em;
+  line-height: 0;
+}
+
+/* the footnote is moved out of the paper box into the page's footnote area, so these cannot be scoped to it.
+   Its mark is a raised numeral (\textsuperscript), not the list marker "2." Paged.js would print at body size. */
+.pagedjs_footnote_content .p-foot[data-footnote-marker],
+.pagedjs_footnote_content .p-note[data-footnote-marker] {
+  list-style: none;
+}
+.pagedjs_footnote_content .p-foot[data-footnote-marker]::before {
+  content: "*";
+  vertical-align: super;
+  font-size: .7em;
+  line-height: 0;
+}
+.pagedjs_footnote_content .p-note[data-footnote-marker]::before {
+  content: counter(footnote-marker);
+  vertical-align: super;
+  font-size: .7em;
+  line-height: 0;
+}
+
+.pagedjs_footnote_content .p-foot {
+  font: 400 9pt/1 "Times New Roman", "Nimbus Roman", Times, serif;
+  text-align: left;
+  padding-left: 12.65pt; /* the class indents a note 12.65 before its mark */
+}
+
+@page {
+  @footnote {
+    background: linear-gradient(#000, #000) top left / 2in .5pt no-repeat;
+    padding-top: 1pt;
+    margin-top: 0;
+  }
+}
+
+/* calibrated: the class text area ends ~6.5pt lower on a page with a footnote */
+
+/* footnotes: numbered, at the foot of the page (the title's note keeps the star, .p-foot above) */
+.p-note {
+  float: footnote;
+  font: 400 9pt/1 "Times New Roman", "Nimbus Roman", Times, serif;
+  text-align: left;
+}
+
+.p-note::footnote-call {
+  vertical-align: super;
+  font-size: .7em;
+  line-height: 0;
+}
+
+.pagedjs_footnote_content .p-note {
+  font: 400 9pt/1 "Times New Roman", "Nimbus Roman", Times, serif;
+  text-align: left;
+  padding-left: 12.65pt; /* the class indents a note 12.65 before its mark */
+}
+
+/* links get a box, as hyperref draws them: red internal references, green citations, cyan addresses */
+.p-ref {
+  outline: .5pt solid #f00;
+  outline-offset: 1pt;
+}
+
+.p-cite {
+  outline: .5pt solid #0f0;
+  outline-offset: 1pt;
+}
+
+.p-url {
+  outline: .5pt solid #0ff;
+  outline-offset: 1pt;
+}
+
+/* a display formula with an id is numbered, the number at the right margin */
+.display_formula {
+  position: relative;
+  text-align: center;
+  margin: -3.3pt 0 14.5pt;
+}
+
+.display_formula[id] {
+  counter-increment: eq;
+}
+
+.display_formula[id]::after {
+  content: "(" counter(eq) ")";
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.katex {
+  font-size: 1em;
+}
+
+/* the entry's paragraph runs on after the [n] label, so the hanging indent works */
+section[role="doc-bibliography"] li > p {
+  display: inline;
+  margin: 0;
+}
+
+/* \texttt in the class: Courier at 8.75pt has the 5.25pt advance of Computer Modern Typewriter at 10pt */
+code,
+pre,
+.p-url {
+  font-family: "Courier New", Courier, "Liberation Mono", monospace;
+  font-size: 8.75pt;
+}
+
+pre {
+  line-height: 1.2;
+}
+
+/* the footnote mark in the text is a link too, boxed red like the other internal references (the title's star is not) */
+a[data-footnote-call].p-note {
+  outline: .5pt solid #f00;
+  outline-offset: 1pt;
+}
+
+/* captions as the class prints them: "Figure 1: text" below a figure, "Table 1: text" above a table (7pt away) */
+figcaption::before {
+  content: "Figure " counter(figure) ": ";
+  font-weight: 400;
+}
+
+figure:has(> table) figcaption::before {
+  content: "Table " counter(table) ": ";
+}
+
+figure:has(> pre) figcaption::before {
+  content: "Listing " counter(listing) ": ";
+}
+
+figcaption {
+  margin-top: 7pt;
+}
+
+figure:has(> table) {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+figure:has(> table) figcaption {
+  order: -1;
+  margin: 0 0 7pt;
+}
+
+/* booktabs: heavy top and bottom rule, a light rule under the header, plain header cells, a spanning header centred over its columns */
+figure table {
+  border-top: .8pt solid #000;
+  border-bottom: .8pt solid #000;
+}
+
+th {
+  font-weight: 400;
+}
+
+th[colspan] {
+  text-align: center;
+  border-bottom: .4pt solid #000;
+}
+
+tr:has(> th):has(+ tr > td) > th {
+  border-bottom: .5pt solid #000;
+}
+
+/* line breaking closer to TeX */
+:scope {
+  hyphens: auto;
+}
+
+/* TeX shrinks interword glue up to ~1/3 to fit more on a line; a browser only stretches. A narrower base space, re-stretched by justification, packs the same. */
+p,
+li {
+  word-spacing: -.06em;
+}
+
+/* the title's star: a thin space after the title and raised like \thanks */
+.p-title a[data-footnote-call] {
+  margin-left: 3pt;
+  position: relative;
+  top: -2pt;
+}
+
+/* display blocks as the class sets them: 9.5pt between lines, \verb-style block indented 17pt, quote 35.5pt, lists 35.5pt, \parskip 3.5pt between items */
+pre,
+blockquote,
+p[style*="text-align:center"] {
+  margin: 10.25pt 0;
+}
+p[style*="text-align:center"]:has(+ section) {
+  margin-bottom: 15.5pt; /* a display block before a heading: the class leaves 2pt more than the heading's own space */
+}
+
+pre {
+  margin-left: 17pt;
+}
+
+blockquote {
+  margin-left: 35.5pt;
+  margin-right: 0;
+}
+
+ul,
+ol {
+  padding-left: 35.5pt;
+}
+
+li > p {
+  margin-bottom: 3.5pt;
+}
+
+td {
+  padding: 0 6pt;
+  line-height: 1.1;
+}
+
+tr:has(> th) + tr > td {
+  padding-top: 3pt;
+}
+
+tr:last-child > td {
+  padding-bottom: 2pt;
+}
+
+section > h1 + ul {
+  margin-top: 0;
+  margin-bottom: 3pt;
+}
+
+section section > h1:has(+ ul),
+section section section > h1:has(+ ul) {
+  margin-bottom: 5pt;
+}
+
+/* beats the heading rules above */
+td .katex {
+  line-height: 1.1;
+}
+
+/* KaTeX's 1.2 would grow the row */
+figure {
+  margin: 0 0 9.5pt;
+}
+
+figure:has(> table) {
+  margin-bottom: 22pt;
+}
+/* the extra space TeX puts after a sentence-ending full stop: the base word-spacing above is narrower than a natural space, this one is not */
+.p-ss {
+  word-spacing: 0;
+}
+/* \topskip: TeX puts the first baseline of a page 10pt below the top of the text area, so a page that starts with text starts about 2pt lower than one that starts with a float */
+p[data-split-from] {
+  padding-top: 2.4pt !important; /* Paged.js resets the padding of a split fragment */
+}

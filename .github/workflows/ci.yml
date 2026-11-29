@@ -1,0 +1,14 @@
+# Types, unit tests, and the build: css.generated.ts must be what `pnpm build` writes from the .css files.
+name: CI
+on: [push, pull_request, workflow_dispatch]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - run: corepack enable && pnpm install --frozen-lockfile
+      - run: pnpm typecheck
+      - run: pnpm test
+      - run: pnpm build && git diff --exit-code core/css.generated.ts

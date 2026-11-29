@@ -1,13 +1,13 @@
 node_modules/
 dist
 *.tsbuildinfo
-# The arxiv venue's LaTeX class and official sample are third-party (see src/arxiv/SOURCE.txt)
-src/arxiv/class/*
-!src/arxiv/class/media/
-src/arxiv/sample/
-# CEUR-WS: third-party class and sample (see src/ceur/SOURCE.txt)
-src/ceur/class/*
-src/ceur/sample/
-# Oxford University Press: third-party class and sample (see src/oup/SOURCE.txt)
-src/oup/class/*
-src/oup/sample/
+# The arxiv venue's LaTeX class and official sample are third-party (see venues/arxiv/latex/SOURCE.txt)
+venues/arxiv/latex/class/*
+!venues/arxiv/latex/class/media/
+venues/arxiv/latex/sample/
+# CEUR-WS: third-party class and sample (see venues/ceur/latex/SOURCE.txt)
+venues/ceur/latex/class/*
+venues/ceur/latex/sample/
+# Oxford University Press: third-party class and sample (see venues/oup/latex/SOURCE.txt)
+venues/oup/latex/class/*
+venues/oup/latex/sample/
