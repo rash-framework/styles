@@ -11,3 +11,4 @@ venues/ceur/latex/sample/
 # Oxford University Press: third-party class and sample (see venues/oup/latex/SOURCE.txt)
 venues/oup/latex/class/*
 venues/oup/latex/sample/
+lib
