@@ -9,9 +9,9 @@
  *   Page         US Letter, 215.9 x 279.4 mm; text 6.5in wide
  *   Margins      top 73.5, left and right 72, bottom 69; on page 1 the top is 72, with no head or number
  *   Head, number head 26.5 above the text area (italic 10, right); number 18 below (10, centred)
- *   Body         Times 10 on 10.91 (line-height 1.091), justified; 5.5 between paragraphs; extra space after a sentence's full stop
+ *   Body         Nimbus Roman (the class's ptm; Times New Roman's widths differ) 10 on 10.91 (line-height 1.091), justified; 5.5 between paragraphs; extra space after a sentence's full stop
  *   Title        17.28 (\LARGE), small caps (.8), between two 2pt rules; 7.2 above, 36.25 below
- *   Authors      bold names, affiliations at body size, e-mails Courier 8; columns share the free width; 40.5 below
+ *   Authors      bold names, affiliations at body size, e-mails typewriter (Latin Modern Mono) 10; columns share the free width; 40.5 below
  *   Abstract     0.5in in from each side; heading 12, small caps (.8), centred; 10.6 below
  *   Headings     12 / 10 / 10 bold; space above 16 / 13.4 / 12.5, below 11.5 / 9.5 / 7.75; \paragraph runs into its text
  *   Lists        35.5 in; quotes 35.5 in; \verb blocks 17 in; items 3.5 apart; display blocks 10.25 above and below
@@ -21,19 +21,34 @@
  *   Figures      caption 7 away, 9.5 below (tables 22)
  */
 
+/* \texttt: the class's Computer Modern Typewriter, as Latin Modern Mono; else Courier, scaled to its 0.525em advance (Courier's is 0.6em) */
+@font-face {
+  font-family: "arxiv-tt";
+  src: local("LMMono10-Regular"), local("Latin Modern Mono 10 Regular"), local("Latin Modern Mono");
+  ascent-override: 68.3%; /* Latin Modern's taller line metrics (1.016 + .316) would push a line apart: Nimbus Roman's instead (hhea) */
+  descent-override: 31.7%;
+  line-gap-override: 20%;
+}
+
+@font-face {
+  font-family: "arxiv-tt-courier";
+  src: local("Courier New"), local("Courier"), local("Liberation Mono");
+  size-adjust: 87.5%;
+}
+
 /* The PRIMEarxiv class: a fixed right head and a centred page number. TeX puts the first baseline \topskip (10pt) below the text area and ends the area on a baseline, so after page 1 the area starts 3.5pt lower and ends 3pt lower. Head: 26.5pt above the area; number: 20pt below it. */
 @page {
   size: letter;
   margin: 73.5pt 72pt 69pt;
   @top-right {
     content: "PRIME AI paper";
-    font: italic 10pt "Times New Roman", "Nimbus Roman", Times, serif;
+    font: italic 10pt "Nimbus Roman", "Times New Roman", Times, serif;
     vertical-align: bottom;
     padding-bottom: 26.5pt;
   }
   @bottom-center {
     content: counter(page);
-    font: 10pt "Times New Roman", "Nimbus Roman", Times, serif;
+    font: 10pt "Nimbus Roman", "Times New Roman", Times, serif;
     vertical-align: top;
     padding-top: 18pt;
   }
@@ -53,7 +68,7 @@
 }
 
 :scope {
-  font: 10pt/1.091 "Times New Roman", "Nimbus Roman", Times, var(--font-serif4, serif), serif;
+  font: 10pt/1.091 "Nimbus Roman", "Times New Roman", Times, var(--font-serif4, serif), serif;
 }
 
 /* \LARGE (17.28pt) between two 2pt rules at the class's positions: the top rule's top edge 7.2pt below the text area, 49.3pt to the bottom rule's lower edge. The rules are background strips: a 2pt border is snapped to 1.5pt when printed. */
@@ -65,7 +80,15 @@
   background: linear-gradient(#000, #000) top left / 100% 2pt no-repeat, linear-gradient(#000, #000) bottom left / 100% 2pt no-repeat;
   padding: 20.8pt 0 10.25pt;
   margin: 7.2pt 0 36.25pt;
-  letter-spacing: .04em;
+  letter-spacing: .032em; /* the class's title letters advance 0.55pt more than their glyphs (H: 13.03 vs 12.48) */
+  word-spacing: -.006em; /* a space takes the letter-spacing too, and Chrome kerns into it where TeX doesn't: a full title line comes back to TeX's 467.2pt */
+}
+
+/* \large (12pt) on 14pt, under the title inside the rules */
+.p-title-sub {
+  display: block;
+  font-size: 12pt;
+  line-height: 14pt;
 }
 
 /* \sc: the lowercase letters are capitals at 0.8 of the size, as the class's small-caps font has them (CSS small-caps would synthesize 0.7) */
@@ -94,6 +117,7 @@
   flex-wrap: wrap;
   justify-content: space-evenly;
   column-gap: 1em;
+  row-gap: 18.25pt; /* each row of authors opens with \And's 24pt strut: rows 50pt apart, as in the class (the title's margin holds the first row's) */
 }
 
 .p-authors address {
@@ -110,12 +134,16 @@
   display: block;
 }
 
-/* arXiv sets affiliations at body size; the email line is monospace (\texttt) */
+/* arXiv sets affiliations and the email line (\texttt) at body size, one line each; a tabular cell never wraps, so a long line runs past the margin */
+/* an affiliation is a tabular cell too */
+.p-authors .affiliation {
+  white-space: nowrap;
+}
+
 .p-authors .email {
-  position: relative;
-  top: -3pt; /* the class sets this line closer to the affiliations than its own line height */
-  font-family: "Courier New", Courier, monospace;
-  font-size: .8em;
+  font-family: "arxiv-tt", "arxiv-tt-courier", monospace;
+  white-space: nowrap;
+  line-height: 9.55pt; /* as it was at Courier 8.75pt, which matched the class's line */
 }
 
 .p-date {
@@ -147,6 +175,47 @@
   content: "Keywords ";
   font-style: italic;
   margin-right: .4em;
+}
+
+/* \flushbottom: the stretch of the glue above each block, shared out by the PDF export (engine/src/pdf.ts) to fill each page.
+   The class's skips: \section -2ex plus -.5ex / 1.5ex plus .3ex, the others .2ex after, \medskip plus 2pt, \topsep and \itemsep plus 1pt,
+   \floatsep and \textfloatsep plus 2pt (1ex = 4.5pt in Times); \parskip is rigid */
+@property --tex-stretch {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+/* the glue's shrink: the block is laid out that much nearer (the style takes it off its margins), so a page holds what TeX's shrunk page holds; the PDF
+   export gives it back where the page has room */
+@property --tex-shrink {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+section:not([role="doc-abstract"]) > h1 {
+  --tex-stretch: 2.25pt;
+}
+
+section:not([role="doc-abstract"]) > h1 + * {
+  --tex-stretch: 1.35pt;
+}
+
+section section > h1 + * {
+  --tex-stretch: .9pt;
+}
+
+.p-keywords {
+  --tex-stretch: 2pt;
+}
+
+ul, ol, li + li, pre, blockquote {
+  --tex-stretch: 1pt;
+}
+
+figure + figure, figure[data-float-last] + * {
+  --tex-stretch: 2pt;
 }
 
 p {
@@ -224,15 +293,25 @@ section[role="doc-abstract"] {
   margin: 0 0.5in 9.5pt;
 }
 
+section[role="doc-abstract"] p {
+  margin-bottom: 2pt; /* the abstract is a quote, a list: its paragraphs are \parsep apart, not \parskip */
+}
+
+section[role="doc-abstract"] p + p {
+  --tex-stretch: 1pt;
+}
+
 section[role="doc-abstract"] > h1 {
   font-size: 12pt;
   text-align: center;
   margin: 0 0 6pt;
 }
 
-section[role="doc-bibliography"] > ul {
+section[role="doc-bibliography"] > ul,
+section[role="doc-bibliography"] > ol { /* older RASH numbers its references in an <ol>: the label is ours */
   list-style: none;
   padding: 0;
+  margin: -5.4pt 0 0; /* thebibliography starts 5.4pt nearer its heading than a section's text does */
   counter-reset: ref;
 }
 
@@ -240,7 +319,12 @@ section[role="doc-bibliography"] li {
   counter-increment: ref;
   padding-left: 16.5pt;
   text-indent: -16.5pt;
-  margin-bottom: 4pt;
+  margin-bottom: 3pt; /* \itemsep + \parsep: 4pt plus 2pt minus 1pt, laid out shrunk (li + li gives the 1pt back) */
+  text-align: justify;
+}
+
+section[role="doc-bibliography"] li + li {
+  --tex-shrink: 1pt;
 }
 
 section[role="doc-bibliography"] li::before {
@@ -290,7 +374,7 @@ figcaption::before {
 }
 
 .pagedjs_footnote_content .p-foot {
-  font: 400 9pt/1 "Times New Roman", "Nimbus Roman", Times, serif;
+  font: 400 9pt/1 "Nimbus Roman", "Times New Roman", Times, serif;
   text-align: left;
   padding-left: 12.65pt; /* the class indents a note 12.65 before its mark */
 }
@@ -299,7 +383,7 @@ figcaption::before {
   @footnote {
     background: linear-gradient(#000, #000) top left / 2in .5pt no-repeat;
     padding-top: 1pt;
-    margin-top: 0;
+    margin-top: 5pt; /* \skip\footins: the rule sits 5pt lower than the text's end would put it */
   }
 }
 
@@ -308,7 +392,7 @@ figcaption::before {
 /* footnotes: numbered, at the foot of the page (the title's note keeps the star, .p-foot above) */
 .p-note {
   float: footnote;
-  font: 400 9pt/1 "Times New Roman", "Nimbus Roman", Times, serif;
+  font: 400 9pt/1 "Nimbus Roman", "Times New Roman", Times, serif;
   text-align: left;
 }
 
@@ -319,9 +403,24 @@ figcaption::before {
 }
 
 .pagedjs_footnote_content .p-note {
-  font: 400 9pt/1 "Times New Roman", "Nimbus Roman", Times, serif;
+  font: 400 9pt/10.9pt "Nimbus Roman", "Times New Roman", Times, serif; /* notes 10.9pt apart, as measured */
   text-align: left;
   padding-left: 12.65pt; /* the class indents a note 12.65 before its mark */
+}
+
+/* a note's links, outside the paper box: boxed as in the text, an address in typewriter at the note's size (8.75 x 9/10) */
+.pagedjs_footnote_content .p-note a {
+  color: inherit;
+  text-decoration: none;
+}
+.pagedjs_footnote_content .p-note .p-url {
+  outline: .5pt solid #0ff;
+  outline-offset: 1pt;
+}
+.pagedjs_footnote_content .p-note .p-bare {
+  font-family: "arxiv-tt", "arxiv-tt-courier", monospace;
+  font-size: 9.03pt; /* was Courier 7.9pt: the same advance */
+  line-height: 7.9pt; /* a note may be a URL alone, which would collapse at 0; measured 10.9pt apart at 1 */
 }
 
 /* links get a box, as hyperref draws them: red internal references, green citations, cyan addresses */
@@ -369,16 +468,22 @@ section[role="doc-bibliography"] li > p {
   margin: 0;
 }
 
-/* \texttt in the class: Courier at 8.75pt has the 5.25pt advance of Computer Modern Typewriter at 10pt */
+/* \texttt in the class: Computer Modern Typewriter at 10pt, a 5.25pt advance */
 code,
 pre,
-.p-url {
-  font-family: "Courier New", Courier, "Liberation Mono", monospace;
-  font-size: 8.75pt;
+.p-bare {
+  font-family: "arxiv-tt", "arxiv-tt-courier", monospace;
+  font-size: 10pt;
 }
 
 pre {
-  line-height: 1.2;
+  line-height: 10.5pt;
+  white-space: pre; /* verbatim does not wrap: a long line runs into the margin, as LaTeX's overfull box does */
+}
+
+/* in a line of text, Courier's metrics would push the line apart at any line height but none (inline code keeps its own: a line of it alone would collapse) */
+.p-bare {
+  line-height: 0;
 }
 
 /* the footnote mark in the text is a link too, boxed red like the other internal references (the title's star is not) */
@@ -401,8 +506,40 @@ figure:has(> pre) figcaption::before {
   content: "Listing " counter(listing) ": ";
 }
 
+/* the number the markup gives each caption (numberRefs), counted as the class counts: figures, tables and listings apart */
+figcaption[data-label]::before {
+  content: attr(data-label) ": ";
+}
+
 figcaption {
   margin-top: 7pt;
+}
+
+/* toLaTeX draws an image at the full text width (\includegraphics[width=\linewidth]) unless the author sized it */
+figure img:not([style*="width"]) {
+  width: 100%;
+  max-width: 100%;
+  max-height: none;
+}
+
+/* a figure or table floats to the top of the page where it is called, as the class's figure and table do (the PDF export moves it; see engine/src/pdf.ts) */
+figure {
+  --page-float: tbp; /* no placement given: the default */
+  /* PRIMEarxiv's \topfraction etc.; the counts are article's */
+  --topfraction: .85;
+  --bottomfraction: .4;
+  --textfraction: .1;
+  --floatpagefraction: .7;
+  --topnumber: 2;
+  --bottomnumber: 1;
+  --totalnumber: 3;
+  --textfloatsep: 22pt;
+}
+
+/* a float at the foot of a page: \textfloatsep above it (its stretch is \flushbottom's) */
+figure[data-float-bottom] {
+  margin-top: 22pt;
+  --tex-stretch: 2pt;
 }
 
 figure:has(> table) {
@@ -424,9 +561,16 @@ figure table {
 
 th {
   font-weight: 400;
+  text-align: left; /* the class's l columns */
 }
 
-th[colspan] {
+/* older RASH puts each cell's text in a <p>: a row is one line of the table, not a paragraph */
+td > p,
+th > p {
+  margin: 0;
+}
+
+th[colspan]:not([colspan="1"]) {
   text-align: center;
   border-bottom: .4pt solid #000;
 }
@@ -453,7 +597,7 @@ li {
   top: -2pt;
 }
 
-/* display blocks as the class sets them: 9.5pt between lines, \verb-style block indented 17pt, quote 35.5pt, lists 35.5pt, \parskip 3.5pt between items */
+/* display blocks as the class sets them: 9.5pt between lines, verbatim not indented (its own spaces indent it), quote 35.5pt, lists 35.5pt, \parskip 3.5pt between items */
 pre,
 blockquote,
 p[style*="text-align:center"] {
@@ -461,10 +605,6 @@ p[style*="text-align:center"] {
 }
 p[style*="text-align:center"]:has(+ section) {
   margin-bottom: 15.5pt; /* a display block before a heading: the class leaves 2pt more than the heading's own space */
-}
-
-pre {
-  margin-left: 17pt;
 }
 
 blockquote {
@@ -514,8 +654,9 @@ figure {
   margin: 0 0 9.5pt;
 }
 
-figure:has(> table) {
-  margin-bottom: 22pt;
+figure:has(> table),
+figure[data-float-last] {
+  margin-bottom: 22pt; /* \textfloatsep before the text: measured caption to text 33pt in the class, as a table's 22 (9.5 is \floatsep, figure to float) */
 }
 /* the extra space TeX puts after a sentence-ending full stop: the base word-spacing above is narrower than a natural space, this one is not */
 .p-ss {

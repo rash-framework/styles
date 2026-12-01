@@ -3,10 +3,34 @@ export const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;")
 
 /** Footnotes: each note link becomes a real footnote (Paged.js moves it to the foot of the page); the endnotes list goes. Returns the ids of the bibliography entries. */
 export function footnotes(doc: Document): Set<string | null> {
-  const notes = new Map([...doc.querySelectorAll('li[role="doc-endnote"]')].map((li) => [li.getAttribute("id"), li.querySelector("p")?.innerHTML ?? li.innerHTML]));
+  const notes = new Map([...doc.querySelectorAll('[role="doc-endnote"]')].map((li) => [li.getAttribute("id"), li.querySelector("p")?.innerHTML ?? li.innerHTML]));
   doc.querySelectorAll('a[href^="#"]').forEach((a) => { const n = notes.get(a.getAttribute("href")!.slice(1)); if (n != null) a.replaceWith(Object.assign(doc.createElement("span"), { className: "p-note", innerHTML: n })); });
   doc.querySelectorAll('section[role="doc-endnotes"]').forEach((s) => s.remove());
   return new Set([...doc.querySelectorAll('li[role="doc-biblioentry"]')].map((li) => li.getAttribute("id")));
+}
+
+/**
+ * Numbers as LaTeX prints them: each figure's caption gets its label (`data-label`, "Table 2"), and a link with no text, as upstream RASH writes
+ * a citation or a cross-reference (rash.js fills it in a browser), gets what \\cite or \\ref would print: "[n]", "2.1", "3".
+ * Run after footnotes(), which has replaced the links to notes.
+ */
+export function numberRefs(doc: Document) {
+  const num = new Map<string, string>();
+  doc.querySelectorAll('[role="doc-biblioentry"][id]').forEach((e, i) => num.set(e.id, `[${i + 1}]`));
+  const sec = (s: Element): string => {
+    const up = s.parentElement?.closest("section"), sibs = [...(s.parentElement?.children ?? [])].filter((c) => c.localName === "section" && c.getAttribute("role") === s.getAttribute("role"));
+    const n = s.getAttribute("role") === "doc-appendix" ? String.fromCharCode(64 + sibs.indexOf(s) + 1) : String(sibs.indexOf(s) + 1);
+    return up && !up.hasAttribute("role") || up?.getAttribute("role") === "doc-appendix" ? `${sec(up)}.${n}` : n;
+  };
+  doc.querySelectorAll('section[id]:not([role]), section[id][role="doc-appendix"]').forEach((s) => num.set(s.id, sec(s)));
+  const count: Record<string, number> = {};
+  doc.querySelectorAll("figure").forEach((f) => {
+    const kind = f.querySelector(":scope > table") ? "Table" : f.querySelector(":scope > pre") ? "Listing" : !f.querySelector("figcaption") && f.querySelector('[role="math"]') ? "" : "Figure";
+    const n = String((count[kind] = (count[kind] ?? 0) + 1));
+    if (kind) f.querySelector("figcaption")?.setAttribute("data-label", `${kind} ${n}`);
+    if (f.id) num.set(f.id, kind ? n : `(${n})`);
+  });
+  doc.querySelectorAll('a[href^="#"]').forEach((a) => { const n = num.get(a.getAttribute("href")!.slice(1)); if (n && !(a.textContent ?? "").trim() && !a.children.length) a.textContent = n; });
 }
 
 /** Links by kind, so the style can colour them: citations (to the bibliography), other internal references, external addresses. */
