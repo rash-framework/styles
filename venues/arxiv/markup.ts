@@ -1,6 +1,7 @@
 // The arxiv style's PDF markup: the `.paper-pdf` box that style.css expects, built from a RASH document, plus what the PRIMEarxiv class does to links, footnotes, formulas and tables.
 // DOM-only (a browser Document or linkedom's); the caller supplies the math typesetter. It rewrites `doc` in place: pass a document you are done with.
 // shortcut: Writ's editor builds this markup itself (apps/web/components/adapters); the two meet in step 3, when the Preview calls this function.
+import type { MarkupOptions } from "../../core/types.ts";
 import { front } from "../../core/front.ts";
 import { bylineHtml } from "../../core/byline.ts";
 import { esc, footnotes, linkKinds, typeset, natbib } from "../../core/markup-steps.ts";
@@ -44,11 +45,6 @@ function spaceAfterSentences(doc: Document) {
   };
   doc.querySelectorAll("p, li, figcaption").forEach((e) => { if (!e.parentElement?.closest("p, li, figcaption")) walk(e); });
 }
-
-export type MarkupOptions = {
-  /** TeX source to HTML (KaTeX in the PDF export). Writ has no typesetter yet: without one the TeX source stays as text. */
-  math?: (tex: string, display: boolean) => string;
-};
 
 /**
  * arXiv sets authors side by side: those linked to the same affiliations share one block, in order of first appearance. (Other styles number affiliations instead.)

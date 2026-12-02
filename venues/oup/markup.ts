@@ -4,7 +4,7 @@
 import { front } from "../../core/front.ts";
 import { bylineHtml } from "../../core/byline.ts";
 import { esc, footnotes, linkKinds, typeset } from "../../core/markup-steps.ts";
-import type { MarkupOptions } from "../arxiv/markup.ts";
+import type { MarkupOptions } from "../../core/types.ts";
 
 const MONTHS = ["Month", "January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 

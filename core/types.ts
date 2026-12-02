@@ -16,3 +16,9 @@ export type Style = {
   editor: string;
   fields: readonly Field[];
 };
+
+/** Options of a style's PDF markup (MARKUP in index.ts). */
+export type MarkupOptions = {
+  /** TeX source to HTML (KaTeX in the PDF export). Writ has no typesetter yet: without one the TeX source stays as text. */
+  math?: (tex: string, display: boolean) => string;
+};
