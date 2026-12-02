@@ -21,6 +21,7 @@
 .paper-pdf s { text-decoration: line-through; }
 .paper-pdf figure { margin: 1.5em 0; text-align: center; break-inside: avoid; counter-increment: figure; }
 .paper-pdf figure > p { text-align: center; }
+.paper-pdf figure:has(> p > [role="math"]) { --page-float: initial; } /* a RASH formula box is display maths in the text: never a float */
 .paper-pdf figure img { max-width: 90%; max-height: 120mm; height: auto; display: block; margin-inline: auto; } /* block + auto margins: centered whatever the reset says */
 .paper-pdf figure:has(> p > img[style*="width"]) { width: 100%; } /* a resized image is a share of the text width, so its figure must span it */
 .paper-pdf figure img[style*="width"] { max-width: 100%; max-height: none; } /* the author chose the size: no height cap */

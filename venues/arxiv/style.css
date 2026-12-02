@@ -36,10 +36,12 @@
   size-adjust: 87.5%;
 }
 
-/* The PRIMEarxiv class: a fixed right head and a centred page number. TeX puts the first baseline \topskip (10pt) below the text area and ends the area on a baseline, so after page 1 the area starts 3.5pt lower and ends 3pt lower. Head: 26.5pt above the area; number: 20pt below it. */
+/* The PRIMEarxiv class: a fixed right head and a centred page number. TeX puts the first baseline \topskip (10pt) below the text area and ends the area on a baseline, so after page 1 the area starts 3.5pt lower and ends 3pt lower. Head: 26.5pt above the area; number: 20pt below it.
+   TeX only asks the last baseline to fit: the class's last line (text bottom 722.15pt) has its line box end 2.05pt lower, and the area ends 0.8pt below that, so a line
+   a hair lower than LaTeX's (rounding above it) stays on the page and the next line (10.9pt on) never does. */
 @page {
   size: letter;
-  margin: 73.5pt 72pt 69pt;
+  margin: 73.5pt 72pt 67pt;
   @top-right {
     content: "PRIME AI paper";
     font: italic 10pt "Nimbus Roman", "Times New Roman", Times, serif;
@@ -50,7 +52,7 @@
     content: counter(page);
     font: 10pt "Nimbus Roman", "Times New Roman", Times, serif;
     vertical-align: top;
-    padding-top: 18pt;
+    padding-top: 16pt;
   }
 }
 
@@ -127,6 +129,7 @@
 
 .p-authors .author_name {
   font-weight: 700;
+  white-space: nowrap; /* a tabular cell: a name line longer than the text width runs past the margin, it never wraps */
 }
 
 .p-authors .affiliation,
@@ -144,6 +147,10 @@
   font-family: "arxiv-tt", "arxiv-tt-courier", monospace;
   white-space: nowrap;
   line-height: 9.55pt; /* as it was at Courier 8.75pt, which matched the class's line */
+}
+
+.p-authors .email + .email {
+  margin-top: 1.36pt; /* one e-mail a tabular row: rows are 10.91pt apart in the class */
 }
 
 .p-date {
