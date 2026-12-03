@@ -1,0 +1,4 @@
+[
+  {"to": "class/acmlarge.cls", "url": "https://raw.githubusercontent.com/essepuntato/rash/78a5fea2ea96864f50284072a5cfed8adc36677e/cls/acmlarge.cls", "sha256": "6bdf410406bc7ff20d035291af1ff4399005e102bad4ca45f0c20b60470d75b4"},
+  {"to": "class/acmcopyright.sty", "url": "https://raw.githubusercontent.com/essepuntato/rash/78a5fea2ea96864f50284072a5cfed8adc36677e/sty/acmcopyright.sty", "sha256": "400bd7fd27763bec860c5af57450e702c7f1fc60c70ce04281a72667bed1c2b0"}
+]

@@ -20,7 +20,7 @@ venues/<id>/
   markup.ts          optional: the PDF markup the style needs
   latex/             the venue's LaTeX side, used by rocs only
     export.xsl       head-only front matter (rocs' ts engine) | rocs.xsl: the 2017 venue stylesheet (rocs' XSLT engine; the shared body templates are in rocs)
-    class/ sample/   the LaTeX class and official sample (third-party unless noted, see SOURCE.txt)
+    class/ sample/   the LaTeX class and official sample: third-party, downloaded by `pnpm classes [id ...]` (all venues by default) from download.json, sha256-checked; see SOURCE.txt
     venue.json       what the style is measured against
 test/ scripts/ examples/ dist/ (generated)
 ```
@@ -40,5 +40,5 @@ Cambridge Large1 also needs `aside.p-side` before the title, and the body split 
 ## Adding a style
 
 0. Fastest: `make new-style ID=<id> NAME="<Name>"` in the compiler repo creates the folder, registers it and gitignores its third-party files (step 1 by hand, below).
-1. A folder `venues/<id>/` with `style.css`, `editor.css` and `index.ts`; one line in `core/index.ts`; run `build`. To measure it against the venue's official LaTeX sample (compiler's `make eval ARGS=<id>`), add `latex/venue.json`: `{ "sample": "sample/x.tex", "dirs": ["class", "sample"], "media": "media" }`. The class and sample are third-party: gitignore them and say where to get them in `latex/SOURCE.txt`.
+1. A folder `venues/<id>/` with `style.css`, `editor.css` and `index.ts`; one line in `core/index.ts`; run `build`. To measure it against the venue's official LaTeX sample (compiler's `make eval ARGS=<id>`), add `latex/venue.json`: `{ "sample": "sample/x.tex", "dirs": ["class", "sample"], "media": "media" }`. The class and sample are third-party and not in git: list each file in `latex/download.json` (`{ "to": "class/x.cls", "url": "...", "path": "member/in/the.zip", "sha256": "..." }`, `path` only for a zip) so `pnpm classes` downloads them, and credit the source in `latex/SOURCE.txt`.
 2. Optional, Writ only: an adapter in the Writ repo (`apps/web/components/adapters/index.ts`, extra markup) and, for LaTeX export, `venues/<id>/latex/export.xsl` (the compiler finds it by folder name; it has no registry).

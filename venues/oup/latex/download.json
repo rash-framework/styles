@@ -1,0 +1,9 @@
+[
+  {"to": "class/oup-authoring-template.cls", "url": "https://mirrors.ctan.org/macros/latex/contrib/oup-authoring-template.zip", "path": "oup-authoring-template/oup-authoring-template.cls", "sha256": "d821dccff84d040d68c4c3d0edb97a866f0778d51b5ab265a83d589b7ea7096a"},
+  {"to": "class/oup-abbrvnat.bst", "url": "https://mirrors.ctan.org/macros/latex/contrib/oup-authoring-template.zip", "path": "oup-authoring-template/oup-abbrvnat.bst", "sha256": "8004033e134786884125d7312a65f042d453c18f5970a54ecc193042904e00f9"},
+  {"to": "class/oup-plain.bst", "url": "https://mirrors.ctan.org/macros/latex/contrib/oup-authoring-template.zip", "path": "oup-authoring-template/oup-plain.bst", "sha256": "c32b0fff1ae22c72afc2357db634fa3a4366e8f2eef84b1bb90e6423aac18f51"},
+  {"to": "class/manifest.txt", "url": "https://mirrors.ctan.org/macros/latex/contrib/oup-authoring-template.zip", "path": "oup-authoring-template/manifest.txt", "sha256": "4543819ff08de0cac7206c64ff61be26bb6093c856297ddd3ba23ce6de0036b1"},
+  {"to": "class/README", "url": "https://mirrors.ctan.org/macros/latex/contrib/oup-authoring-template.zip", "path": "oup-authoring-template/README", "sha256": "3abf3f975cb4ecb6d02a0de30b3f72b59d7c7c496bf3e7111c3249e7586b7fe4"},
+  {"to": "sample/oup-authoring-template.tex", "url": "https://mirrors.ctan.org/macros/latex/contrib/oup-authoring-template.zip", "path": "oup-authoring-template/oup-authoring-template.tex", "sha256": "8f78bbc40bdffc162f7821f9bb1c80a3acdb62b0ba8c0c55ed96f0b65c12a82a"},
+  {"to": "sample/reference.bib", "url": "https://mirrors.ctan.org/macros/latex/contrib/oup-authoring-template.zip", "path": "oup-authoring-template/reference.bib", "sha256": "3a8f033739cff93bdce0293542725af9b0fb1470252b004a47586bb523809a45"}
+]

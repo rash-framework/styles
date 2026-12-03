@@ -1,5 +1,5 @@
-The LaTeX files of the Oxford University Press style are third-party and not in git. Get them and put them here:
+The LaTeX files of this venue are third-party and not in git. `pnpm classes oup` (in styles/) downloads them, checking each sha256, from the sources in download.json:
   class/    oup-authoring-template.cls, oup-abbrvnat.bst, oup-plain.bst, manifest.txt, README
   sample/   oup-authoring-template.tex (contemporary, large layout) and reference.bib
-Source: OUP "oup-authoring-template" bundle (Copyright 2026 Oxford University Press); also kept in compiler/data/classes/oup/ with its doc/ folder.
+Source: OUP "oup-authoring-template" bundle (Copyright 2026 Oxford University Press), from CTAN: https://ctan.org/pkg/oup-authoring-template
 Licence: LaTeX Project Public License v1.3 or later.

@@ -1,6 +1,6 @@
-The LaTeX files of the CEUR-WS style are third-party and not in git. Get them and put them here:
-  class/    ceurart.cls (v0.6.2 2025-10-06), its logos (ceur-ws-logo.pdf, cc-by.pdf) and the copyright texts
-  sample/   sample-1col.tex, sample-ceur.bib and the figures it includes (UML_state_machine_Fig1.png, sample-franklin.png, wikidata_stmnt.pdf)
-Source: "Template for submissions to CEUR Workshop Proceedings (CEUR-WS.org)", https://ceur-ws.org/Vol-XXX/CEURART.zip (the template zip linked from https://ceur-ws.org/HOWTOSUBMIT.html)
+The LaTeX files of this venue are third-party and not in git. `pnpm classes ceur` (in styles/) downloads them, checking each sha256, from the sources in download.json:
+  class/    ceurart.cls (v0.6.2 2025-10-06), its licence logo (cc-by.pdf; ceur-ws-logo.pdf is not used by v0.6.2) and the copyright texts
+  sample/   sample-1col.tex, sample-ceur.bib and the figures it includes (UML_state_machine_Fig1.png, sample-franklin.png, wikidata_stmnt.pdf) and cc-by.png
+Class: ceurart v0.6.2 from https://github.com/yamadharma/ceurart (tag v0.6.2). Sample, logos and copyright texts: "Template for submissions to CEUR Workshop Proceedings (CEUR-WS.org)", https://ceur-ws.org/Vol-XXX/CEURART.zip (the template zip linked from https://ceur-ws.org/HOWTOSUBMIT.html)
 Licence: ceurart.cls by Dmitry S. Kulyabov, LaTeX Project Public License v1.3c or later (class/Copyright.lppl.txt); the sample is the template's own.
-  (wikidata_stmnt.png and cc-by.png are ours: the PDFs rasterised for the RASH conversion)
+  (wikidata_stmnt.png is ours, the PDF rasterised for the RASH conversion, and is not downloaded)

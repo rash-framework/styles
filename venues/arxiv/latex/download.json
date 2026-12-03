@@ -1,0 +1,6 @@
+[
+  {"to": "class/PRIMEarxiv.sty", "url": "https://raw.githubusercontent.com/mokira3d48/latex-prime-arxiv/cfcdc71fe1bb88b7af997140e418906a9cd7f42d/PRIMEarxiv.sty", "sha256": "0b60acdaf6022bb253a646be487912faf398187301f5bb104dda870ea85accea"},
+  {"to": "sample/templatePRIME.tex", "url": "https://raw.githubusercontent.com/mokira3d48/latex-prime-arxiv/cfcdc71fe1bb88b7af997140e418906a9cd7f42d/templatePRIME.tex", "sha256": "34ab5888f6a7370a36deb3f0495e713be92eafcdbca478674081dab9a71bc0ea"},
+  {"to": "sample/references.bib", "url": "https://raw.githubusercontent.com/mokira3d48/latex-prime-arxiv/cfcdc71fe1bb88b7af997140e418906a9cd7f42d/references.bib", "sha256": "b045ded3df9dcea124ff178fb114f4154a72b5446fc6b2f3a5917276f9186bec"},
+  {"to": "sample/README.md", "url": "https://raw.githubusercontent.com/mokira3d48/latex-prime-arxiv/cfcdc71fe1bb88b7af997140e418906a9cd7f42d/README.md", "sha256": "620783e5885d90d2f95b1fec447466f0cbc00c08f1ecaa0d11dd8f04fa9d2031"}
+]

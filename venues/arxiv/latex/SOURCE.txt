@@ -1,4 +1,4 @@
-The LaTeX files of this venue are not in this repository (copyright). Get them from the sources below and put them here:
+The LaTeX files of this venue are third-party and not in git. `pnpm classes arxiv` (in styles/) downloads them, checking each sha256, from the sources in download.json:
 
   class/PRIMEarxiv.sty                class file
   sample/templatePRIME.tex            the official sample (what every metric compares with)
@@ -8,6 +8,6 @@ The LaTeX files of this venue are not in this repository (copyright). Get them f
 Sources, as written in the template's own README:
   PRIME AI template (Perception, Robotics and Intelligent Machines group, Universite de Moncton): https://primeai.ca/
   Based on the arXiv style of George Kour: https://github.com/kourgeorge/arxiv-style  (MIT licence, Copyright (c) 2020 George Kour; adapted by Moulay Akhloufi)
-Obtained as the archive "Arxiv___PRIME_AI_Style_Template.zip". The page it was downloaded from is not recorded: add its URL here.
+Obtained as the archive "Arxiv___PRIME_AI_Style_Template.zip"; download.json takes the identical files from the GitHub mirror mokira3d48/latex-prime-arxiv (pinned commit).
 
 class/media/figure1.png is ours (a stand-in for the sample's \fbox{\rule{4cm}{4cm}} figure) and is tracked.

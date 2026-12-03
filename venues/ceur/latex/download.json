@@ -1,0 +1,14 @@
+[
+  {"to": "class/ceurart.cls", "url": "https://raw.githubusercontent.com/yamadharma/ceurart/v0.6.2/tex/latex/ceurart/ceurart.cls", "sha256": "a3d1922471a13193572c0e2645caa8371e3ccf443ce5c64a6667a4c0afbbae7a"},
+  {"to": "class/cc-by.pdf", "url": "https://ceur-ws.org/Vol-XXX/CEURART.zip", "path": "CEURART/cc-by.pdf", "sha256": "a2eea10321efc44ad974effc8159f69b4467397ca5df4991a7e879dd82dc62a1"},
+  {"to": "class/Copyright.cc-by-sa", "url": "https://ceur-ws.org/Vol-XXX/CEURART.zip", "path": "CEURART/Copyright.cc-by-sa", "sha256": "3b2890eacd851373001c4a14623458e3adaf1b1967939aa9c38a318e28d61c00"},
+  {"to": "class/Copyright-logo.txt", "url": "https://ceur-ws.org/Vol-XXX/CEURART.zip", "path": "CEURART/Copyright-logo.txt", "sha256": "b228122c8d090fbf2e2fc67233a0fe381634c555d2a77c8ca78c02f0d1d2e09f"},
+  {"to": "class/Copyright.lppl.txt", "url": "https://ceur-ws.org/Vol-XXX/CEURART.zip", "path": "CEURART/Copyright.lppl.txt", "sha256": "5f05fcf6ef25a6c31bccd2df7c0c46b23107bbeb2ce5cdba74efb5cc357f4dbb"},
+  {"to": "class/Copyright.txt", "url": "https://ceur-ws.org/Vol-XXX/CEURART.zip", "path": "CEURART/Copyright.txt", "sha256": "e0940096aa9952eab3ea37438024133b6e831be700369e5e30c860cfb1ecf1f6"},
+  {"to": "sample/sample-1col.tex", "url": "https://ceur-ws.org/Vol-XXX/CEURART.zip", "path": "CEURART/sample-1col.tex", "sha256": "c29c8a4fa49d511c427cef45bc447b7b07e666e3e36f81ecb7cfa25c1746b8a1"},
+  {"to": "sample/sample-ceur.bib", "url": "https://ceur-ws.org/Vol-XXX/CEURART.zip", "path": "CEURART/sample-ceur.bib", "sha256": "8e50374f1e26341fad564ae7c46427541fa38e498c527c87e620769576c6d4bd"},
+  {"to": "sample/wikidata_stmnt.pdf", "url": "https://ceur-ws.org/Vol-XXX/CEURART.zip", "path": "CEURART/wikidata_stmnt.pdf", "sha256": "161a85f39648c23c25f269aa18ece82fc0b32ac83c24fc265d7933abf62f2f1e"},
+  {"to": "sample/cc-by.png", "url": "https://ceur-ws.org/Vol-XXX/CEURART.zip", "path": "CEURART/cc-by.png", "sha256": "633aae44a5d5b8915debc82f56a8e05c1b62b567b1aefeabc18617b81d8a04a9"},
+  {"to": "sample/UML_state_machine_Fig1.png", "url": "https://ceur-ws.org/Vol-XXX/CEURART.zip", "path": "CEURART/Deprecated/UML_state_machine_Fig1.png", "sha256": "2546474532ee4860a4a6e367cfa8a1a420ae57337131758e286f4b10eb119030"},
+  {"to": "sample/sample-franklin.png", "url": "https://ceur-ws.org/Vol-XXX/CEURART.zip", "path": "CEURART/Deprecated/sample-franklin.png", "sha256": "b818d51d762a3b4d2ed95b95019edb48eee368ce9a4357b2ebd7970b7d02fe24"}
+]

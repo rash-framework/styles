@@ -1,13 +1,10 @@
 node_modules/
 dist
 *.tsbuildinfo
-# The arxiv venue's LaTeX class and official sample are third-party (see venues/arxiv/latex/SOURCE.txt)
-venues/arxiv/latex/class/*
+# Third-party LaTeX classes and official samples: downloaded by `pnpm classes` (venues/*/latex/download.json), not in git
+venues/*/latex/class/*
+venues/*/latex/sample/
+# ours, kept: the RASH MathML/CSS colour packages the XSLT venues load, and the arxiv sample's stand-in figure
+!venues/*/latex/class/csscolor.sty
+!venues/*/latex/class/pmml-new.sty
 !venues/arxiv/latex/class/media/
-venues/arxiv/latex/sample/
-# CEUR-WS: third-party class and sample (see venues/ceur/latex/SOURCE.txt)
-venues/ceur/latex/class/*
-venues/ceur/latex/sample/
-# Oxford University Press: third-party class and sample (see venues/oup/latex/SOURCE.txt)
-venues/oup/latex/class/*
-venues/oup/latex/sample/
