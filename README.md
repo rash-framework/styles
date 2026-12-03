@@ -27,7 +27,7 @@ test/ scripts/ examples/ dist/ (generated)
 
 `pnpm --filter @rash-framework/styles build` inlines the `.css` files into `core/css.generated.ts` (checked in; a test fails if it is stale) and writes `dist/<id>.css` (base + style) and `dist/<id>.json` (page + fields). Those two files per style are what you ship.
 
-On npm as `@rash-framework/styles` (ISC). `npm publish` builds first (`prepack`) and ships only what Writ and rocs load: `lib/` (the TypeScript compiled to JS, with types), `dist/*.css` and each venue's `latex/export.xsl`. The rest stays in git: sources, tests, examples, `dist/*.json`, `rocs.xsl`, and the third-party LaTeX classes and samples, which rocs' evaluation reads from a checkout.
+On npm as `@rash-framework/styles` (ISC). `npm publish` builds first (`prepack`) and ships only what Writ and rocs load: `lib/` (the TypeScript compiled to JS, with types), `dist/*.css` and each venue's `latex/export.xsl`. The rest stays in git: sources, tests, examples, `dist/*.json`, `rocs.xsl`, and the third-party LaTeX classes and samples, which rocs' evaluation reads from a checkout. Releases: Actions > Release > Run workflow (patch, minor or major) bumps the version, tags it and publishes.
 
 ## Try it
 

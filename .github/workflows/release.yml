@@ -1,0 +1,32 @@
+# Publishes @rash-framework/styles to npm by hand: Actions > Release > Run workflow, pick the branch and the bump.
+# Checks the package, bumps package.json (commit "x.y.z", tag vx.y.z), publishes (prepack builds lib/ and dist/), then pushes the commit and tag.
+# npm auth is trusted publishing (OIDC): npmjs.com > @rash-framework/styles > Settings > Trusted publisher: GitHub Actions, rash-framework/styles, release.yml. No token.
+name: Release
+on:
+  workflow_dispatch:
+    inputs:
+      bump:
+        description: Version bump
+        type: choice
+        options: [patch, minor, major]
+        default: patch
+permissions:
+  contents: write  # push the version commit and tag
+  id-token: write  # trusted publishing
+concurrency: release
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4  # Node 24 ships npm >= 11.5.1, which trusted publishing needs
+        with: { node-version: 24, registry-url: "https://registry.npmjs.org" }
+      - run: corepack enable && pnpm install --frozen-lockfile
+      - run: pnpm typecheck && pnpm test
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          npm version ${{ inputs.bump }} -m "%s"
+      # publish before pushing: a failed publish leaves no tag behind for a version that is not on npm
+      - run: npm publish
+      - run: git push --follow-tags
