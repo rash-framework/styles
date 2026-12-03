@@ -1,6 +1,7 @@
 node_modules/
 dist
 *.tsbuildinfo
+lib
 # Third-party LaTeX classes and official samples: downloaded by `pnpm classes` (venues/*/latex/download.json), not in git
 venues/*/latex/class/*
 venues/*/latex/sample/

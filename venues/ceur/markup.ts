@@ -3,7 +3,7 @@
 import { front } from "../../core/front.ts";
 import { bylineHtml } from "../../core/byline.ts";
 import { esc, footnotes, linkKinds, typeset, natbib, UNNUMBERED } from "../../core/markup-steps.ts";
-import type { MarkupOptions } from "../arxiv/markup.ts";
+import type { MarkupOptions } from "../../core/types.ts";
 
 export function ceurMarkup(doc: Document, { math }: MarkupOptions = {}): string {
   const f = front(doc);

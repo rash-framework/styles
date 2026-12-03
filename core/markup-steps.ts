@@ -3,7 +3,7 @@ export const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;")
 
 /** Footnotes: each note link becomes a real footnote (Paged.js moves it to the foot of the page); the endnotes list goes. Returns the ids of the bibliography entries. */
 export function footnotes(doc: Document): Set<string | null> {
-  const notes = new Map([...doc.querySelectorAll('li[role="doc-endnote"]')].map((li) => [li.getAttribute("id"), li.querySelector("p")?.innerHTML ?? li.innerHTML]));
+  const notes = new Map([...doc.querySelectorAll('[role="doc-endnote"]')].map((li) => [li.getAttribute("id"), li.querySelector("p")?.innerHTML ?? li.innerHTML]));
   doc.querySelectorAll('a[href^="#"]').forEach((a) => { const n = notes.get(a.getAttribute("href")!.slice(1)); if (n != null) a.replaceWith(Object.assign(doc.createElement("span"), { className: "p-note", innerHTML: n })); });
   doc.querySelectorAll('section[role="doc-endnotes"]').forEach((s) => s.remove());
   return new Set([...doc.querySelectorAll('li[role="doc-biblioentry"]')].map((li) => li.getAttribute("id")));
@@ -12,20 +12,6 @@ export function footnotes(doc: Document): Set<string | null> {
 /** Links by kind, so the style can colour them: citations (to the bibliography), other internal references, external addresses. */
 export function linkKinds(doc: Document, bib: Set<string | null>) {
   doc.querySelectorAll("a[href]").forEach((a) => { const h = a.getAttribute("href")!; a.classList.add(h.startsWith("#") ? (bib.has(h.slice(1)) ? "p-cite" : "p-ref") : "p-url"); });
-}
-
-/** TeX sets extra space after a sentence-ending . ? ! : (space factor 3000 or 2000), but not when an uppercase letter comes before it ("A. Smith"). */
-export function spaceAfterSentences(doc: Document) {
-  const walk = (node: Node) => {
-    for (const c of [...node.childNodes]) {
-      if (c.nodeType === 1 && !(c as Element).matches('code, pre, [role="math"], a.p-url')) walk(c);
-      else if (c.nodeType === 3 && /[a-z0-9)\]"'”’][.?!:](?: |$)/.test(c.textContent ?? "")) {
-        const parts = (c.textContent ?? "").split(/(?<=[a-z0-9)\]"'”’][.?!:]) (?=\S|$)/);
-        c.replaceWith(...parts.flatMap((t, i) => (i ? [Object.assign(doc.createElement("span"), { className: "p-ss", textContent: " " }), t] : [t])));
-      }
-    }
-  };
-  doc.querySelectorAll("p, li, figcaption").forEach((e) => { if (!e.parentElement?.closest("p, li, figcaption")) walk(e); });
 }
 
 /** Formulas typeset by the supplied function (KaTeX in the PDF export). */

@@ -1,19 +1,38 @@
 {
-  "name": "@writeditor/styles",
-  "private": true,
+  "name": "@rash-framework/styles",
+  "version": "0.1.1",
+  "description": "Paper styles for RASH papers: page CSS, editor CSS, style fields and PDF markup.",
+  "license": "ISC",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rash-framework/styles.git"
+  },
   "type": "module",
   "exports": {
-    ".": "./core/index.ts"
+    ".": {
+      "types": "./lib/core/index.d.ts",
+      "default": "./lib/core/index.js"
+    },
+    "./package.json": "./package.json"
   },
+  "files": [
+    "lib",
+    "dist/*.css",
+    "venues/*/latex/export.xsl"
+  ],
   "scripts": {
     "build": "node scripts/build.ts",
     "classes": "node scripts/classes.ts",
     "test": "node --test 'test/*.test.ts'",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "prepack": "node scripts/build.ts && rm -rf lib && tsc -p tsconfig.build.json"
   },
   "devDependencies": {
     "@types/node": "26.6.11",
     "typescript": "7.0.2"
   },
-  "packageManager": "pnpm@12.23.0"
+  "packageManager": "pnpm@12.23.0",
+  "publishConfig": {
+    "access": "public"
+  }
 }

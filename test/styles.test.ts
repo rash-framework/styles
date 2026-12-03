@@ -5,7 +5,7 @@ import { CSS } from "../core/css.generated.ts";
 import { STYLES } from "../core/index.ts";
 import { scoped } from "../core/scope.ts";
 
-test("css.generated.ts is current: run `pnpm --filter @writeditor/styles build` after editing a .css", () => {
+test("css.generated.ts is current: run `pnpm --filter @rash-framework/styles build` after editing a .css", () => {
   assert.deepEqual(CSS, readCss());
 });
 

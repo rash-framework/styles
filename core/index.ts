@@ -4,12 +4,13 @@ import { arxiv } from "../venues/arxiv/index.ts";
 import { cambridge } from "../venues/cambridge/index.ts";
 import { ceur } from "../venues/ceur/index.ts";
 import { oup } from "../venues/oup/index.ts";
-import { arxivMarkup, groupByAffiliation, type MarkupOptions } from "../venues/arxiv/markup.ts";
+import { arxivMarkup, groupByAffiliation } from "../venues/arxiv/markup.ts";
 import { ceurMarkup } from "../venues/ceur/markup.ts";
 import { oupMarkup } from "../venues/oup/markup.ts";
 import { bylineHtml, type BylinePerson, type Group } from "./byline.ts";
 import { plainMarkup } from "./plain.ts";
 
+import type { MarkupOptions } from "./types.ts";
 export type { Style, Field } from "./types.ts";
 export { front, type Front, type Person } from "./front.ts";
 export type { MarkupOptions, BylinePerson };

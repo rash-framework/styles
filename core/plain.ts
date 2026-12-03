@@ -2,7 +2,7 @@
 // .p-title / .p-author / .p-aff classes base.css and those styles draw. The same header Writ's preview builds. DOM-only; the caller supplies the math typesetter.
 import { front } from "./front.ts";
 import { esc, typeset } from "./markup-steps.ts";
-import type { MarkupOptions } from "../venues/arxiv/markup.ts";
+import type { MarkupOptions } from "./types.ts";
 
 const SUBTITLE = " -- "; // RASH puts the subtitle in <title> after this separator
 
