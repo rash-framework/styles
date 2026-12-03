@@ -1,0 +1,19 @@
+# Opens the PR into main for a release branch (named x.y.z, e.g. 0.1.2) on its first push; later pushes update that PR.
+# Merging it publishes the version in package.json (release.yml).
+# Needs: Settings > Actions > General > "Allow GitHub Actions to create and approve pull requests".
+name: Release PR
+on:
+  push:
+    branches: ["[0-9]+.[0-9]+.[0-9]+"]
+permissions:
+  contents: read
+  pull-requests: write
+jobs:
+  open:
+    runs-on: ubuntu-latest
+    steps:
+      - env: { GH_TOKEN: "${{ github.token }}", GH_REPO: "${{ github.repository }}", BRANCH: "${{ github.ref_name }}" }
+        run: |
+          if [ "$(gh pr list --head "$BRANCH" --base main --state open --json number --jq length)" != 0 ]; then echo "PR for $BRANCH already open"; exit 0; fi
+          gh pr create --base main --head "$BRANCH" --title "$BRANCH" \
+            --body "Release $BRANCH. Merging publishes the version in package.json to npm and tags it (release.yml); bump it with \`npm version patch --no-git-tag-version\` if it is not $BRANCH yet."
