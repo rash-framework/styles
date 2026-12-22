@@ -13,6 +13,7 @@
 \newcommand{\societylogo}{}
 \providecommand{\appendix}{\appendixtitleoff}
 \begin{document}
+\journaltitle{}\pubyear{}\copyrightyear{}\appnotes{}
 </xsl:text>
   <xsl:for-each select="$meta[starts-with(@property, 'writ:oup.')][contains('|journal|DOI|year|pubyear|vol|issue|access|appnotes|firstpage|', concat('|', substring-after(@property, 'writ:oup.'), '|'))]">
     <xsl:variable name="cmd" select="substring-after(@property, 'writ:oup.')"/>
